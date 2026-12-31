@@ -27,8 +27,8 @@ The header and footer are repeated in every page, so a change to either needs to
 
 - Kindle ebook: https://www.amazon.com/dp/B0HRQZYQR8 ($12.99, releases January 12, 2027)
 - Paperback: https://www.amazon.com/dp/B0HQG6NXTF ($24.99, ships January 4, 2027)
-- When each goes on sale, change "Pre-order" to "Buy" in `index.html`, `book.html` and `checklist-thanks.html`, and `PreOrder` to `InStock` in the search data at the top of `index.html` and `book.html`.
-- The mobile pre-order bar on the book page takes its link from the button marked `data-preorder`.
+- When each goes on sale, change "Pre-order" to "Buy" in `index.html`, `book.html`, `checklist-thanks.html` and `assets/js/site.js`, and `PreOrder` to `InStock` in the search data at the top of `index.html` and `book.html`.
+- The buttons that follow you down the page are set once, in the `FOLLOW` line of `assets/js/site.js`.
 - After changing `site.css` or `site.js`, raise the `?v=` number in every page so browsers fetch the new file.
 
 ## Contact form

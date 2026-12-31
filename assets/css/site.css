@@ -42,11 +42,11 @@ p a:not(.go){color:inherit;text-decoration:underline;text-decoration-color:var(-
 .go{font-weight:600;display:inline-flex;align-items:center;gap:7px;min-height:44px}.go svg{width:10px;height:10px;overflow:visible;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}.go path:first-child{opacity:0;transition:opacity .18s}.go path+path{transition:transform .25s var(--ease)}a:hover>.go path:first-child,.go:hover path:first-child{opacity:1}a:hover>.go path+path,.go:hover path+path{transform:translateX(4px)}.go:hover{color:var(--accent-dark)}
 /* header */
 .top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);box-shadow:0 1px 0 transparent;transition:box-shadow .2s}.top.on{box-shadow:0 1px 0 var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}@media(min-width:961px){.top .wrap{justify-content:flex-start;gap:52px}}
 .name{color:var(--ink);font-weight:600;font-size:20px;letter-spacing:-.022em;white-space:nowrap}.name:hover{color:var(--accent)}
 nav ul{display:flex;align-items:center;gap:32px}nav a{color:var(--ink);font-weight:500;font-size:16px}nav a:hover{color:var(--accent)}
 .burger{display:none;width:44px;height:44px;margin-right:-10px;padding:10px;background:none;border:0;color:var(--ink);cursor:pointer;border-radius:var(--r);transition:background-color .18s}.burger:hover{background:var(--tint)}.burger path{stroke:currentColor;stroke-width:2;stroke-linecap:round;transition:transform .25s var(--ease);transform-origin:12px 12px}.burger[aria-expanded=true] path:first-child{transform:translateY(4px) rotate(45deg)}.burger[aria-expanded=true] path:last-child{transform:translateY(-4px) rotate(-45deg)}
-@media(max-width:780px){.burger{display:block}.top{background:#fff}nav{display:none;position:absolute;inset:100% 0 auto;background:#fff;padding:4px var(--gut) 20px;box-shadow:0 1px 0 var(--line),0 24px 32px -16px rgba(15,29,59,.18)}nav.open{display:block}nav ul{display:block}nav li{padding:11px 0}nav a{font-size:19px}}
+@media(max-width:960px){.burger{display:block}.top{background:#fff}nav{display:none;position:absolute;inset:100% 0 auto;background:#fff;padding:4px var(--gut) 20px;box-shadow:0 1px 0 var(--line),0 24px 32px -16px rgba(15,29,59,.18)}nav.open{display:block}nav ul{display:block}nav li{padding:11px 0}nav a{font-size:19px}}
 /* hero: text and both ways to buy share one two-column grid */
 .hero{padding-block:clamp(40px,5vw,72px);overflow:clip}
 .buy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}.buy .btn{width:100%;padding-inline:12px}.buy p{margin-top:12px;font-size:16px;line-height:1.35}.buy b{display:block}
@@ -95,7 +95,11 @@ footer{background:var(--ink);color:#c6d1e6;--h:#fff;padding-block:56px 28px;font
 /* on tall screens the last section grows, so the footer always meets it */
 main,main>[data-view]:not([hidden]){display:flex;flex-direction:column}main>:last-child,main>[data-view]:not([hidden]),main>[data-view]>:last-child{flex:1 0 auto}
 img::selection{background:transparent}
+/* the pre-order buttons that follow you, whenever no button or form is on screen.
+   Wide screens: they join the header. Phones and tablets: a bar along the bottom. */
+.follow{position:fixed;z-index:11;visibility:hidden;opacity:0;pointer-events:none;transition:transform .32s var(--ease),opacity .2s,visibility .32s}.follow .btn{min-height:44px;font-size:16px;padding-inline:18px}.follow.show{visibility:visible;opacity:1;transform:none}.follow.show .btn{pointer-events:auto}
+@media(min-width:961px){.follow{inset:0 0 auto;transform:translateY(-10px)}.follow .wrap{display:flex;justify-content:flex-end;align-items:center;gap:10px;height:68px}.follow .btn{box-shadow:none}.follow .btn.quiet{box-shadow:inset 0 0 0 1px var(--line)}}
+@media(max-width:960px){.follow{inset:auto 0 0;z-index:9;background:#fff;box-shadow:0 -1px 0 var(--line),0 -8px 24px rgba(15,29,59,.08);transform:translateY(100%);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px))}.follow .wrap{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}.follow .btn{min-height:48px;padding-inline:6px}.js footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:350px){.follow .btn{font-size:14px;letter-spacing:-.02em}}
 /* contact form spam trap, form messages */
 .hp{position:absolute;left:-9999px;width:1px;height:1px;min-height:0}.note.error{color:#9b1c21}.ink .note.error{color:#ffc9c4}
-/* book page on phones: pre-order bar once the buy box has scrolled away */
-.bar{position:fixed;inset:auto 0 0;z-index:9;background:#fff;box-shadow:0 -1px 0 var(--line),0 -8px 24px rgba(15,29,59,.08);transform:translateY(110%);visibility:hidden;transition:transform .3s var(--ease),visibility .3s;padding-block:10px calc(10px + env(safe-area-inset-bottom,0px))}.bar.show{transform:none;visibility:visible}.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}.bar span{font-size:15px;line-height:1.3}.bar b{display:block;font-size:16px}@media(min-width:781px){.bar{display:none}}
