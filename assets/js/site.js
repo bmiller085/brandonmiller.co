@@ -3,16 +3,16 @@
   "use strict";
 
   // Sticky header border once the page scrolls
-  var header = document.querySelector(".site-header");
+  var header = document.querySelector(".top");
   if (header) {
-    var onScroll = function () { header.classList.toggle("scrolled", window.scrollY > 8); };
+    var onScroll = function () { header.classList.toggle("on", window.scrollY > 8); };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
   // Mobile navigation
-  var toggle = document.querySelector(".nav-toggle");
-  var nav = document.getElementById("site-nav");
+  var toggle = document.querySelector(".burger");
+  var nav = document.getElementById("nav");
   if (toggle && nav) {
     toggle.addEventListener("click", function () {
       var open = nav.classList.toggle("open");
@@ -26,6 +26,11 @@
       }
     });
   }
+
+  // Contact page: preselect the topic from links such as /contact?topic=speaking
+  var topic = new URLSearchParams(location.search).get("topic");
+  var select = document.getElementById("c-topic");
+  if (topic && select && Array.prototype.some.call(select.options, function (o) { return o.value === topic; })) select.value = topic;
 
   // Footer year
   document.querySelectorAll("[data-year]").forEach(function (el) {
@@ -48,7 +53,7 @@
     barLink.href = buy.href;
     if (buy.target) { barLink.target = buy.target; barLink.rel = buy.rel; }
     bar.hidden = false;
-    var watched = [buy.closest(".formats") || buy, document.getElementById("notify"), document.querySelector(".site-footer")]
+    var watched = [buy.closest(".formats") || buy, document.getElementById("notify"), document.querySelector("footer")]
       .filter(Boolean);
     var visible = new Set();
     var io = new IntersectionObserver(function (entries) {
@@ -59,8 +64,8 @@
   }
 
   function setStatus(form, msg, isError) {
-    var status = form.querySelector(".form-status") ||
-      (form.parentElement && form.parentElement.querySelector(".form-status"));
+    var status = form.querySelector(".note") ||
+      (form.parentElement && form.parentElement.querySelector(".note"));
     if (!status) return;
     status.hidden = false;
     status.textContent = msg;
@@ -84,7 +89,7 @@
     contact.addEventListener("submit", function (e) {
       e.preventDefault();
       if (contact.action.indexOf("FORMSPREE_ID") !== -1) {
-        setStatus(contact, "The contact form isn't connected yet. Please email hello@brandonmiller.co in the meantime.", true);
+        setStatus(contact, "The contact form isn\u2019t connected yet. Please email hello@brandonmiller.co in the meantime.", true);
         return;
       }
       var btn = contact.querySelector('button[type="submit"]');
@@ -96,7 +101,7 @@
       }).then(function (res) {
         if (!res.ok) throw new Error("Request failed");
         contact.reset();
-        setStatus(contact, "Thank you! Your message has been sent, and I'll respond personally.", false);
+        setStatus(contact, "Thank you! Your message has been sent, and I\u2019ll respond personally.", false);
       }).catch(function () {
         setStatus(contact, "Sorry, something went wrong. Please try again, or email hello@brandonmiller.co.", true);
       }).then(function () {

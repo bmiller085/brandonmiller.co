@@ -16,15 +16,19 @@ The domain and Google Workspace stay registered with Squarespace; only DNS point
 | `s/HR-Compliance-Self-Audit-Checklist.pdf` | Free checklist (same URL as on Squarespace, so old email links keep working) |
 | `assets/css/site.css` | All styles; colors are defined at the top |
 | `assets/js/site.js` | Mobile menu and form handling |
-| `assets/fonts/` | Self-hosted Outfit and Source Serif 4 fonts (SIL Open Font License) |
+| `assets/fonts/` | Self-hosted Figtree font (SIL Open Font License) |
+| `assets/img/share.png` | Picture shown when a page is shared on LinkedIn and elsewhere |
 | `CNAME` | Custom domain for GitHub Pages |
 
 The header and footer are repeated in every page, so a change to either needs to be made in each file.
 
 ## Pre-order
 
-- Kindle ebook: https://www.amazon.com/dp/B0HRQZYQR8 ($12.99, pre-order; release January 12, 2027). The link and price live in the `AMAZON` / `PREORDER` / `EBOOK_NOTE` values of the build script and appear on the home, book, and thank-you pages. The mobile pre-order bar on the book page reads its link from the `data-preorder` button.
-- Paperback: January 12, 2027 (no pre-order).
+- Kindle ebook: https://www.amazon.com/dp/B0HRQZYQR8 ($12.99, releases January 12, 2027)
+- Paperback: https://www.amazon.com/dp/B0HQG6NXTF ($24.99, ships January 4, 2027)
+- When each goes on sale, change "Pre-order" to "Buy" in `index.html`, `book.html` and `checklist-thanks.html`, and `PreOrder` to `InStock` in the search data at the top of `index.html` and `book.html`.
+- The mobile pre-order bar on the book page takes its link from the button marked `data-preorder`.
+- After changing `site.css` or `site.js`, raise the `?v=` number in every page so browsers fetch the new file.
 
 ## Contact form
 
