@@ -16,7 +16,7 @@ if('IntersectionObserver' in window){
  document.documentElement.classList.add('js');window.reveal(document);
 }
 /* The buttons that follow you. Wording and links live here, once, for every page. */
-var FOLLOW=[['Pre-order ebook','https://www.amazon.com/dp/B0HRQZYQR8'],['Buy paperback','https://www.amazon.com/dp/B0HQG6NXTF']];
+var FOLLOW=[['Buy paperback','https://www.amazon.com/dp/B0HQG6NXTF'],['Pre-order ebook','https://www.amazon.com/dp/B0HRQZYQR8']];
 if('IntersectionObserver' in window){
  var fo=document.createElement('aside'),row=document.createElement('div'),seen=new Set(),kind;
  fo.className='follow';fo.setAttribute('aria-label','Quick actions');row.className='wrap';fo.appendChild(row);$('.top').after(fo);
